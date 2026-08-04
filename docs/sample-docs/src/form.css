@@ -1,0 +1,131 @@
+/*
+ * Shared look for the synthetic sample documents.
+ *
+ * These are deliberately styled like the quality-system forms and SOPs a small
+ * manufacturer actually keeps: a form-header block carrying a document number,
+ * revision and effective date, then bordered data tables. The retrieval work
+ * this repo exists for lives or dies on documents shaped like this, so the
+ * samples are shaped like this too.
+ */
+
+@page {
+  size: letter;
+  margin: 18mm 14mm;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  color: #000;
+  margin: 0;
+}
+
+.company {
+  text-align: center;
+  font-weight: bold;
+  font-size: 11pt;
+  margin-bottom: 10pt;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.formhead td {
+  border: 1px solid #000;
+  padding: 5pt 6pt;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: bold;
+  font-size: 9.5pt;
+}
+
+.formhead .title {
+  width: 40%;
+  font-size: 10.5pt;
+}
+
+.formhead .label {
+  font-weight: bold;
+  font-size: 8.5pt;
+}
+
+.data {
+  margin-top: 14pt;
+}
+
+.data th,
+.data td {
+  border: 1px solid #000;
+  padding: 4pt 5pt;
+  font-size: 8.5pt;
+  vertical-align: top;
+}
+
+.data th {
+  background: #c6e0b4;
+  text-align: center;
+  font-size: 8.5pt;
+}
+
+/*
+ * Centred cells hold identifiers - lot codes, serials, model numbers - and
+ * nowrap keeps them on one line. A code broken across a line still matches
+ * (the search form strips every separator), but it reads badly and highlights
+ * in two pieces.
+ */
+.data td.c {
+  text-align: center;
+  white-space: nowrap;
+}
+
+h2 {
+  font-size: 11pt;
+  margin: 16pt 0 6pt;
+}
+
+h3 {
+  font-size: 10pt;
+  margin: 12pt 0 4pt;
+}
+
+p,
+li {
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+ol,
+ul {
+  margin: 4pt 0 4pt 18pt;
+  padding: 0;
+}
+
+.spec td {
+  border: 1px solid #000;
+  padding: 4pt 6pt;
+  font-size: 9pt;
+}
+
+.spec td.k {
+  width: 34%;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+
+.note {
+  margin-top: 10pt;
+  font-size: 9pt;
+  font-style: italic;
+}
+
+.footer {
+  margin-top: 22pt;
+  font-size: 8.5pt;
+  text-align: right;
+}
+
+.page-break {
+  break-before: page;
+}

@@ -1,0 +1,334 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: rgba(17, 24, 39, 0.4);
+  animation: fadeIn var(--dur-2) var(--ease-out) both;
+}
+
+.shell {
+  display: flex;
+  width: min(1120px, 100%);
+  height: min(88vh, 900px);
+  overflow: hidden;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: popIn var(--dur-3) var(--ease-spring) both;
+}
+
+/* ── Outline pane ────────────────────────────────────────────────── */
+.outlinePane {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.headIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.headText {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.closeBtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.closeBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+/* ── Tree ────────────────────────────────────────────────────────── */
+.tree,
+.children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nested levels carry an indent guide - the document "spine". */
+.children {
+  margin-left: 15px;
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border);
+}
+
+.node {
+  animation: fadeInUp var(--dur-2) var(--ease-out) both;
+}
+
+.row,
+.rowActive {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-1) var(--ease-out);
+}
+
+.row:hover,
+.rowActive {
+  background: var(--bg-hover);
+}
+
+.rowActive {
+  background: var(--accent-wash);
+}
+
+.chevron,
+.chevronOpen {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.chevron:hover,
+.chevronOpen:hover {
+  color: var(--text-primary);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+/* Leaf marker aligns the title with its expandable siblings. */
+.leafDot {
+  display: block;
+  width: 22px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.leafDot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+}
+
+.rowMain {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.rowTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.rowActive .rowTitle {
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.range {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.rowActive .range {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.summary {
+  margin: 2px 0 var(--space-2) 30px;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* ── Notes (empty / error / non-indexed) ─────────────────────────── */
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  padding: var(--space-8) var(--space-4);
+  color: var(--text-muted);
+}
+
+.noteTitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.noteBody {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 34ch;
+}
+
+.retry {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--bg-hover);
+}
+
+.skeletonRow {
+  height: 14px;
+  margin: var(--space-3) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--bg-raised) 25%,
+    var(--bg-hover) 37%,
+    var(--bg-raised) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── Viewer pane ─────────────────────────────────────────────────── */
+.viewerPane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  background: var(--bg-raised);
+}
+
+.viewerPane > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.viewerHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--text-muted);
+}
+
+.viewerHint p {
+  margin: 0;
+  font-size: var(--fs-body);
+}
+
+/* ── Responsive: stack, viewer takes over once a section is picked ── */
+@media (max-width: 860px) {
+  .shell {
+    flex-direction: column;
+    height: 92vh;
+  }
+
+  .outlinePane {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 45%;
+  }
+
+  .shell[data-active] .outlinePane {
+    display: none;
+  }
+}

@@ -1,0 +1,115 @@
+/**
+ * dogear theme tokens - light design language, premium pass.
+ *
+ * Light, airy, professional SaaS: white/cream surfaces, charcoal-navy ink,
+ * one signature yellow (highlighter gold). The yellow is a FILL only - primary
+ * CTAs and small icon tiles - always with dark (--accent-contrast) glyphs on
+ * it, never white and never as text. Where a gold-tinted foreground is needed
+ * on a light surface, use --accent-strong (a deep gold that passes AA), never
+ * --accent, which fails contrast as text.
+ *
+ * Depth, motion, and type are tokenized here so components share one system:
+ * consume via var(--token), never hardcode hex, easings, shadows, or px sizes
+ * that a token already covers.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surface ramp. Main content is pure white; panels take a warm off-white. */
+  --bg-base: #ffffff;
+  --bg-surface: #fcfbf7;
+  --bg-raised: #f3f4f6;
+  --bg-hover: #ecedef;
+
+  /* Lines and dividers. */
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Text ramp (all pass AA on white and on the pale washes below). */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  /* Signature accent: highlighter yellow (FILL only, dark glyphs on top). */
+  --accent: #fcd535;
+  --accent-hover: #f5c518;
+  --accent-contrast: #111827;
+  --accent-wash: rgba(252, 213, 53, 0.18);
+  /* Highlighter fill for a cited passage on a PDF page (multiply-blended). */
+  --accent-highlight: rgba(252, 213, 53, 0.55);
+  /* Deep gold for gold-tinted foreground/glyphs and focus rings (AA-safe). */
+  --accent-strong: #7a5c00;
+
+  /* Status (AA-safe as text on white; -wash for the pale badge fill). */
+  --danger: #b42318;
+  --danger-wash: rgba(180, 35, 24, 0.1);
+  --success: #157a47;
+  --success-wash: rgba(21, 122, 71, 0.12);
+
+  /* Geometry. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Rail + layout metrics. */
+  --rail-width: 64px;
+  --sidebar-width: 300px;
+
+  /* Type scale - Inter, tight and confident. Headings track in slightly. */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
+    monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-body: 14px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.06em;
+
+  /* Spacing steps (4px base). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layered, warm-tinted shadow ramp - subtle depth on a light ground. */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04),
+    0 2px 6px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 2px 4px rgba(17, 24, 39, 0.04),
+    0 10px 24px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 8px 16px rgba(17, 24, 39, 0.06),
+    0 24px 48px rgba(17, 24, 39, 0.12);
+  /* Soft golden glow reserved for the primary CTA and cited-page ring. */
+  --glow-accent: 0 4px 16px rgba(245, 197, 24, 0.4);
+  /* Kept for existing PDF page callers. */
+  --shadow-panel: var(--shadow-md);
+
+  /* Ambient warm wash painted behind the app - a calm cream light. */
+  --ambient: radial-gradient(
+      1200px 600px at 100% -10%,
+      rgba(252, 213, 53, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at -10% 110%,
+      rgba(252, 213, 53, 0.05),
+      transparent 55%
+    );
+
+  /* Motion - one easing/duration vocabulary shared across components. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+}

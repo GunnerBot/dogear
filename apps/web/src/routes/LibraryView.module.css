@@ -1,0 +1,508 @@
+.library {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+}
+
+.subheading {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.headerActions {
+  margin-left: auto;
+}
+
+/* Search + view toggle row. */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 360px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.search:focus-within {
+  border-color: var(--border-strong);
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  padding: 8px 0;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.viewToggle {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.toggle,
+.toggleActive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--text-secondary);
+}
+
+.toggleActive {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Bulk-selection bar. */
+.bulkBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  background: var(--accent-wash);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.bulkActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* Trash affordance on rows/cards: stays quiet until the row is hovered or the
+   button itself is focused, so the list reads clean but delete is one reveal
+   away. Always visible on touch (no hover) via the focus/hover pair. */
+.deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    background var(--dur-1) var(--ease-out);
+}
+
+.table tbody tr:hover .deleteBtn,
+.card:hover .deleteBtn,
+.cardSelected:hover .deleteBtn,
+.deleteBtn:focus-visible,
+.table tbody tr:hover .actionBtn,
+.card:hover .actionBtn,
+.cardSelected:hover .actionBtn,
+.actionBtn:focus-visible {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: var(--danger);
+  background: var(--danger-wash);
+}
+
+/* Outline affordance, same quiet-until-hover reveal as delete but gold on
+   hover - it opens the document's structure view. */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    background var(--dur-1) var(--ease-out);
+}
+
+.actionBtn:hover {
+  color: var(--accent-strong);
+  background: var(--accent-wash);
+}
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.actionCol {
+  width: 76px;
+  text-align: right;
+}
+
+.cardHeadEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Visually hidden, still read by screen readers. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.uploadError {
+  margin: 0;
+  padding: 10px 24px;
+  color: var(--danger);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content,
+.contentDragging {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* Drag-over affordance across the whole list area: the accent frame draws in
+   and the surface warms so a dropped file lands somewhere that reacts. */
+.contentDragging {
+  outline: 2px dashed var(--accent);
+  outline-offset: -12px;
+  background: var(--accent-wash);
+  transition: background var(--dur-2) var(--ease-out);
+  animation: dropGlow 1.4s var(--ease-out) infinite;
+}
+
+.status {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Dashed drop target that doubles as the empty-state canvas. */
+.dropzone,
+.dropzoneActive {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  transition: border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+/* File hovering: the whole canvas energizes and lifts to meet the drop. */
+.dropzoneActive {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: var(--glow-accent);
+  transform: scale(1.008);
+}
+
+/* List view. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody td,
+.table tbody th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr {
+  position: relative;
+  transition: background var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+  /* New uploads slide in; existing keyed rows keep their DOM and don't replay. */
+  animation: fadeInUp var(--dur-3) var(--ease-out) both;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-surface);
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background: var(--accent-wash);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.checkCol {
+  width: 36px;
+}
+
+/*
+ * Stays a table cell so the collapsed border draws level with its siblings.
+ * The icon-plus-name flex row is on .nameCellInner instead.
+ */
+.nameCell {
+  color: var(--text-muted);
+}
+
+.nameCellInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The name doubles as the outline affordance: a link-styled button that
+   underlines gold on hover. */
+.name {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.name:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Grid view. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card,
+.cardSelected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-base);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-xs);
+  animation: fadeInUp var(--dur-3) var(--ease-out) both;
+  transition: border-color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.card:hover,
+.cardSelected:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardSelected {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: var(--glow-accent);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.cardName {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  word-break: break-word;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.cardName:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cardMeta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Status pills carry a leading dot in their own color. In-progress states
+   breathe; a flip to ready pops the pill so the change is felt, not just seen. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.badge_ready {
+  color: var(--success);
+  background: var(--success-wash);
+  animation: popIn var(--dur-3) var(--ease-spring);
+}
+
+.badge_indexing,
+.badge_uploading {
+  color: var(--accent-strong);
+  background: var(--accent-wash);
+}
+
+/* In-progress badges swap the leading dot for a compact indeterminate bar - a
+   contained "working" cue in the Status cell, not a full-row line. */
+.badge_indexing::before,
+.badge_uploading::before {
+  display: none;
+}
+
+.badge_failed {
+  color: var(--danger);
+  background: var(--danger-wash);
+}
+
+/* Contained indeterminate mini-bar: a gold sheen sweeps a short track. Built on
+   the shared `shimmer` sweep, so reduced motion leaves a calm static gold bar. */
+.badgeBar {
+  width: 22px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--accent-wash),
+    var(--accent),
+    var(--accent-wash)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+/* Honest indexing banner above the list: reassuring copy plus one indeterminate
+   bar, since the server reports no progress during background indexing. */
+.indexingNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.indexingBar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--accent-wash),
+    var(--accent),
+    var(--accent-wash)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}

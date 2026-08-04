@@ -1,0 +1,72 @@
+/* Shared shimmer primitive. A single moving highlight sweeps a neutral bar. */
+.bar {
+  background: linear-gradient(
+    90deg,
+    var(--bg-raised) 25%,
+    var(--bg-hover) 40%,
+    var(--bg-raised) 55%
+  );
+  background-size: 300% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.5s var(--ease-out) infinite;
+}
+
+.square {
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Library table placeholder. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Sessions sidebar placeholder. */
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 4px;
+}
+
+.session {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+}
+
+/* Document picker placeholder. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}

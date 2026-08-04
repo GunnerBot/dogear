@@ -1,0 +1,53 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: 48px 24px;
+  color: var(--text-secondary);
+  animation: fadeInUp var(--dur-3) var(--ease-out) both;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  margin-bottom: var(--space-1);
+  box-shadow: var(--glow-accent);
+  /* Settle in with a spring, then breathe with a slow idle bob. */
+  animation: popIn var(--dur-3) var(--ease-spring) both,
+    floatY 4.5s var(--ease-out) 0.4s infinite;
+  transition: box-shadow var(--dur-2) var(--ease-out);
+}
+
+/* Drag-over: the tile lights up with an accent ring and bobs eagerly. */
+.iconActive {
+  box-shadow: var(--glow-accent), 0 0 0 8px var(--accent-wash);
+  animation: popIn var(--dur-3) var(--ease-spring) both,
+    floatY 1.6s var(--ease-out) infinite;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.description {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.actions {
+  margin-top: var(--space-2);
+}

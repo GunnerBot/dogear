@@ -1,0 +1,116 @@
+/* Fixed, bottom-right notification stack. The region ignores pointer events so
+   it never blocks the page; each card re-enables them for its close button. */
+.region {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(360px, calc(100vw - 2 * var(--space-6)));
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  overflow: hidden;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: slideInRight var(--dur-3) var(--ease-spring) both;
+}
+
+/* Leading status stripe in the variant color. */
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.success::before {
+  background: var(--success);
+}
+
+.error::before {
+  background: var(--danger);
+}
+
+.leaving {
+  animation: toastOut var(--dur-2) var(--ease-out) both;
+}
+
+.iconTile {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+}
+
+.success .iconTile {
+  color: var(--success);
+  background: var(--success-wash);
+}
+
+.error .iconTile {
+  color: var(--danger);
+  background: var(--danger-wash);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.close:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Countdown to auto-dismiss. Duration mirrors AUTO_DISMISS_MS in Toast.tsx. */
+.timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  opacity: 0.4;
+  animation: toastTimer 5000ms linear both;
+}
+
+.success .timer {
+  background: var(--success);
+}
+
+.error .timer {
+  background: var(--danger);
+}
