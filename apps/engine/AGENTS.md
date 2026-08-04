@@ -88,7 +88,8 @@ Under the current flags `--pages` is what keeps readable pages out of the run, s
 It used to run `--skip-text`, which skips "any page that already contains text", while `classify_pages` selects a page at **under 16** characters.
 A scan carrying a stray page number, a header fragment, or prior OCR noise was therefore selected by `--pages` and then silently declined: exit 0, page still unreadable, and `_relabel_after_ocr` recorded it `ocr` anyway because its 1-15 characters are non-empty - a provenance lie a future debugger chases.
 The original validation missed this because its true-positive pages were pure image renders with **exactly zero** characters, and zero-character pages are not skipped; the 1-15 window was never sampled.
-Measured on `tests/data/stray_page_number_scan.pdf` (a 200 dpi scan whose only text is a 6-character page number): `--skip-text` leaves it at **6 characters**, `--force-ocr` yields **459**, and the readable page beside it is byte-identical either way.
+Measured on `tests/data/stray_page_number_scan.pdf` (a 200 dpi scan whose only text is a 6-character page number): `--skip-text` leaves it at **6 characters**, `--force-ocr` yields **243**, and the readable page beside it is byte-identical either way.
+That fixture is generated - `tests/data/src/build.sh` prints the scanned page with headless Chrome, rasterises it to a grayscale 200 dpi JPEG, and prints the two-page PDF around it - so the shape it pins can be re-created rather than trusted.
 Rasterizing is safe here by construction - the page was judged unreadable, and the at most 15 characters discarded are read back off the raster.
 `--force-ocr` has no skip path at all, which is what makes the `ocr` provenance true rather than hopeful.
 
