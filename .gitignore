@@ -1,10 +1,22 @@
+# Secrets - never commit these.
 .env
 .env.local
 .env.*.local
 *.pem
 *.key
+
+# Python
 __pycache__/
+*.py[cod]
 .venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node
 node_modules/
 dist/
+
+# OS
 .DS_Store

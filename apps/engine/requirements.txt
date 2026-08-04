@@ -1,0 +1,14 @@
+# dogear-engine service dependencies.
+# PageIndex OSS has no PyPI package; it is placed on PYTHONPATH at build time
+# (see Dockerfile) and its own requirements (litellm, pymupdf, ...) are
+# installed from its requirements.txt. litellm is pinned here too so local
+# development can import the PageIndex wrapper without cloning the repo.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+litellm==1.84.0
+
+# Test-only.
+pytest==8.3.4
+httpx==0.28.1

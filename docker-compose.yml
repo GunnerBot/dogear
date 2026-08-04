@@ -1,0 +1,136 @@
+# dogear - the whole stack, one command.
+#
+#   cp .env.example .env    # add your OPENAI_API_KEY
+#   docker compose up --build
+#   open http://localhost:5273
+#
+# Host ports are all overridable from .env so this stack can run beside another
+# Postgres/MinIO on the usual ports. The project name is pinned to `dogear`, so
+# containers/volumes never collide with a sibling compose project.
+name: dogear
+
+services:
+  # React + Vite UI, built to static files and served by nginx.
+  # VITE_* are build-time in Vite, so the API base URL is a build arg.
+  web:
+    build:
+      context: ./apps/web
+      args:
+        VITE_API_BASE_URL: http://localhost:${DOGEAR_API_PORT:-8100}
+        VITE_BUSINESS_ID: ${DOGEAR_BUSINESS_ID:-00000000-0000-0000-0000-000000000001}
+        VITE_USER_ID: ${DOGEAR_USER_ID:-00000000-0000-0000-0000-000000000002}
+    ports:
+      - "${DOGEAR_WEB_PORT:-5273}:80"
+    depends_on:
+      api:
+        condition: service_started
+
+  api:
+    build: ./apps/api
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment: &backend_env
+      DATABASE_URL: postgresql+psycopg://dogear:dogear@postgres:5432/dogear
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: dogear-documents
+      S3_ACCESS_KEY: dogear
+      S3_SECRET_KEY: dogear-secret
+      ENGINE_URL: http://engine:8000
+      # Indexing a large PDF takes minutes (background job); retrieval stays tight.
+      ENGINE_INDEX_TIMEOUT: "600"
+      ENGINE_RETRIEVE_TIMEOUT: "90"
+      # The browser origin the UI is served from, so CORS and the SSE chat
+      # stream work. JSON list.
+      CORS_ORIGINS: '["http://localhost:${DOGEAR_WEB_PORT:-5273}"]'
+    ports:
+      - "${DOGEAR_API_PORT:-8100}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      createbuckets:
+        condition: service_completed_successfully
+      engine:
+        condition: service_healthy
+
+  # Ingestion worker: drains the DB-backed job queue and calls the engine.
+  # Stateless and safe to run as N replicas - the queue claim uses
+  # SELECT ... FOR UPDATE SKIP LOCKED, so replicas never grab the same job.
+  # Scale to N workers: `docker compose up -d --scale worker=N`. Keep
+  # DB_POOL_SIZE * (1 api + N workers) under Postgres max_connections.
+  worker:
+    build: ./apps/api
+    command: python -m app.worker
+    environment: *backend_env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      engine:
+        condition: service_healthy
+
+  # Stateless engine: PDF normalisation, per-page OCR, PageIndex structure, and
+  # the answer call. Serves 8000 inside the compose network (http://engine:8000);
+  # no host port, since only api/worker call it. OPENAI_API_KEY and the model
+  # vars come from your .env - the key is never baked into the image.
+  # Model split: indexing runs many calls per PDF, so it defaults to the
+  # faster/cheaper gpt-4o-mini; answers stay on gpt-5-mini for quality.
+  engine:
+    build: ./apps/engine
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DOGEAR_MODEL: ${DOGEAR_MODEL:-gpt-4o-mini}
+      DOGEAR_RETRIEVE_MODEL: ${DOGEAR_RETRIEVE_MODEL:-gpt-5-mini}
+      DOGEAR_RETRIEVE_AUX_MODEL: ${DOGEAR_RETRIEVE_AUX_MODEL:-gpt-4o-mini}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dogear
+      POSTGRES_PASSWORD: dogear
+      POSTGRES_DB: dogear
+    ports:
+      - "${DOGEAR_POSTGRES_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dogear"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: dogear
+      MINIO_ROOT_PASSWORD: dogear-secret
+    ports:
+      - "${DOGEAR_MINIO_PORT:-9100}:9000"
+      - "${DOGEAR_MINIO_CONSOLE_PORT:-9101}:9001"
+    volumes:
+      - miniodata:/data
+
+  # One-shot: create the uploads bucket so a fresh `docker compose up` can
+  # accept uploads. Exits 0 once the bucket exists (idempotent).
+  createbuckets:
+    image: minio/mc
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 dogear dogear-secret; do sleep 1; done;
+      mc mb --ignore-existing local/dogear-documents;
+      "
+
+volumes:
+  pgdata:
+  miniodata:

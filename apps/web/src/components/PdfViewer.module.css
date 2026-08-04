@@ -1,0 +1,179 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 32px rgba(17, 24, 39, 0.06);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.pageInput {
+  width: 44px;
+  text-align: center;
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.closeButton {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.closeButton:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  transform: rotate(90deg);
+}
+
+.closeButton:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+.canvas {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  /* `safe` so an oversized page stays reachable: plain centering pushes the
+     overflow past the scroll origin and clips it for good. */
+  justify-content: safe center;
+  padding: 20px;
+  background: var(--bg-base);
+}
+
+.page {
+  box-shadow: var(--shadow-md);
+  border-radius: 3px;
+  overflow: hidden;
+  height: fit-content;
+  animation: fadeInUp var(--dur-3) var(--ease-out) both;
+}
+
+/* Cited page: an amber ring echoing a highlighted source. It pulses once on
+   arrival to draw the eye to the citation, then holds a steady golden ring. */
+.pageCited {
+  box-shadow: var(--shadow-md), 0 0 0 3px var(--accent);
+  border-radius: 3px;
+  overflow: hidden;
+  height: fit-content;
+  animation: fadeInUp var(--dur-3) var(--ease-out) both,
+    citeRing 1.4s var(--ease-out) 1;
+}
+
+@keyframes citeRing {
+  0% {
+    box-shadow: var(--shadow-md), 0 0 0 3px var(--accent),
+      0 0 0 0 rgba(252, 213, 53, 0.5);
+  }
+  70% {
+    box-shadow: var(--shadow-md), 0 0 0 3px var(--accent),
+      0 0 0 14px rgba(252, 213, 53, 0);
+  }
+  100% {
+    box-shadow: var(--shadow-md), 0 0 0 3px var(--accent),
+      0 0 0 0 rgba(252, 213, 53, 0);
+  }
+}
+
+.citeBadge,
+.citeBadgeActive {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-strong);
+  white-space: nowrap;
+}
+
+/* Muted while the cited page is off-screen, solid once it is shown. */
+.citeBadge {
+  color: var(--accent-strong);
+  background: transparent;
+}
+
+.citeBadgeActive {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: popIn var(--dur-3) var(--ease-spring);
+}
+
+/* Highlighter mark painted over the cited passage in the text layer. The text
+   layer sits atop the page canvas with transparent glyphs, so a multiply-blended
+   fill tints the real text beneath like a marker stroke. Pulses once on arrival
+   to catch the eye, then holds a steady wash. */
+.mark {
+  background: var(--accent-highlight);
+  color: transparent;
+  mix-blend-mode: multiply;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: highlightIn var(--dur-3) var(--ease-out) 1;
+}
+
+@keyframes highlightIn {
+  0% {
+    background: rgba(252, 213, 53, 0);
+  }
+  60% {
+    background: var(--accent);
+  }
+  100% {
+    background: var(--accent-highlight);
+  }
+}
+
+.status {
+  margin: auto;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+.error {
+  color: var(--danger);
+}
