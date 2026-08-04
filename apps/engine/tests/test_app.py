@@ -1082,7 +1082,7 @@ def test_ocr_reads_a_scanned_page_behind_a_stray_page_number():
   # The words the stray page number was hiding, including the identifiers the
   # product exists to find.
   recovered = " ".join(after[1].split())
-  for needle in ("QS-203-F1", "4471-B", "HBM-2210-CAP"):
+  for needle in ("QS-203-F1", "4471-B", "ABC-2210-CAP"):
     assert needle in recovered
 
 

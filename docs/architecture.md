@@ -12,6 +12,23 @@ Every decision that depends on *whose* documents these are stays in the api, bec
 
 ## The two paths
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/architecture-ingest-dark.png">
+    <img alt="Ingest, once per document and off the request path: an upload goes to the api, which stores the original, inserts the document and enqueues a job; a worker claims the job with SELECT ... FOR UPDATE SKIP LOCKED and POSTs /index to the engine, which normalises to a text-bearing PDF and produces structure inference and per-page text into Postgres, plus the original and viewable PDF into object storage" src="img/architecture-ingest-light.png" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/architecture-query-dark.png">
+    <img alt="Query, every question and no LLM in retrieval: a question goes to the api's lexical search, which reads Postgres and asks whether there is any evidence; no evidence abstains with no engine call and no citations, evidence goes to engine POST /retrieve, then to an answer with [[cite:node]] markers, then to the web UI" src="img/architecture-query-light.png" width="100%">
+  </picture>
+</p>
+
+<details>
+<summary>Diagram source</summary>
+
 ```mermaid
 flowchart LR
   subgraph ingest["Ingest - once per document, off the request path"]
@@ -37,6 +54,8 @@ flowchart LR
     A --> V["web: answer, source list,<br/>PDF open at the cited page"]
   end
 ```
+
+</details>
 
 Two things in that diagram are the whole design.
 

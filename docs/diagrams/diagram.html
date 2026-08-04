@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>dogear diagrams</title>
+    <style>
+      /* Baked into the PNG at build time, so a reader never needs the font. */
+      @font-face {
+        font-family: "Patrick Hand";
+        src: url("vendor/PatrickHand-Regular.ttf") format("truetype");
+        font-display: block;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      svg {
+        display: block;
+      }
+      text {
+        font-family: "Patrick Hand", system-ui, sans-serif;
+        letter-spacing: 0.3px;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="vendor/rough.js"></script>
+    <script src="draw.js"></script>
+    <script src="scenes.js"></script>
+    <script>
+      render();
+    </script>
+  </body>
+</html>

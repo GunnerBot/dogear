@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>stray page number scan</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        font-family: Helvetica, Arial, sans-serif;
+        color: #000;
+      }
+      .page {
+        width: 8.5in;
+        height: 11in;
+        page-break-after: always;
+        position: relative;
+        overflow: hidden;
+      }
+      .text-page {
+        padding: 72pt;
+        box-sizing: border-box;
+        font-size: 11pt;
+      }
+      .text-page h1 {
+        font-size: 16pt;
+        font-weight: normal;
+        margin: 0 0 8pt;
+      }
+      .text-page h2 {
+        font-size: 13pt;
+        font-weight: normal;
+        margin: 0 0 28pt;
+      }
+      .text-page p {
+        margin: 0 0 12pt;
+      }
+      .scan {
+        width: 8.5in;
+        height: 11in;
+        display: block;
+      }
+      /* The only real text on page 2, and the whole point of the fixture: six
+         characters that used to be enough to shield the page from OCR. */
+      .page-number {
+        position: absolute;
+        bottom: 40pt;
+        width: 100%;
+        text-align: center;
+        font-size: 9pt;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page text-page">
+      <h1>ABC LLC</h1>
+      <h2>Corrective and Preventive Action Report</h2>
+      <p>This page has a text layer and must come through OCR untouched.</p>
+      <p>Reviewed by: quality assurance, second shift.</p>
+    </div>
+    <div class="page">
+      <img class="scan" src="page2-1.jpg" alt="" />
+      <div class="page-number">Page 2</div>
+    </div>
+  </body>
+</html>

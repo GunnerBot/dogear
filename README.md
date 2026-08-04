@@ -70,6 +70,16 @@ Ports, models, and the dev tenant are all in [`.env.example`](.env.example), doc
 
 Two paths. Ingest happens once per document, off the request path. Query happens on every question, and never calls a model to decide what to retrieve.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.png">
+    <img alt="Two paths: ingest runs upload, api, worker, engine /index, normalise, per-page OCR into structure and per-page text, both written to Postgres; query runs a question through the api's lexical search, which reads the same Postgres and gates on whether evidence was found - no evidence abstains without a model call, evidence goes to engine /retrieve, the answer, and the web UI" src="docs/img/flow-light.png" width="100%">
+  </picture>
+</p>
+
+<details>
+<summary>Diagram source</summary>
+
 ```mermaid
 flowchart TB
   subgraph ingest["📥 Ingest"]
@@ -96,6 +106,8 @@ flowchart TB
     ANS --> UI["web: answer, sources,<br/>PDF open at the page"]
   end
 ```
+
+</details>
 
 Three services, and the split is deliberate:
 
@@ -204,7 +216,8 @@ dogear/
 │   ├── architecture.md    the two paths, the seams, and why each rule exists
 │   ├── retrieval.md       vectorless retrieval, measured, including what was deleted
 │   ├── sample-docs/       4 synthetic PDFs so the demo works on a fresh clone
-│   └── img/               screenshots used above
+│   ├── diagrams/          the generator behind the hand-drawn diagrams
+│   └── img/               screenshots and diagrams used above
 ├── docker-compose.yml     the whole stack, one command
 └── .env.example           every variable, documented
 ```
@@ -221,7 +234,7 @@ cd apps/engine && pip install -r requirements.txt && pytest
 cd apps/web    && npm install && npm test && npm run lint
 ```
 
-The sample PDFs are generated from HTML by [`docs/sample-docs/src/build.sh`](docs/sample-docs/src/build.sh), so the corpus is reproducible rather than a set of opaque binaries.
+The sample PDFs are generated from HTML by [`docs/sample-docs/src/build.sh`](docs/sample-docs/src/build.sh), and the diagrams above by [`docs/diagrams/build.sh`](docs/diagrams/build.sh), so both are reproducible rather than a set of opaque binaries.
 
 ## 🙏 Built on
 
